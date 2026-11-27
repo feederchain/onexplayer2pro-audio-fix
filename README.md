@@ -14,11 +14,14 @@ This guide walks you through enabling internal speaker audio on the **OneXPlayer
 
 ### 1. **Download the Script**
 
-Create a directory in /home/bazzite
+Open a terminal on your OneXPlayer and run these commands as your regular user, using `sudo` only where shown. This guide works with the username you chose during installation.
+
+Create a directory in your home folder (`$HOME`):
+
 ```bash
-mkdir oxp2p-audio-fix
+mkdir -p "$HOME/oxp2p-audio-fix"
 ```
-Download `oxp2p-audio-fix.sh` into the newly created directory  
+Download `oxp2p-audio-fix.sh` into the newly created `oxp2p-audio-fix` folder in your home folder.
 >All credit for this script goes to fortime2024 from the [One-netbook official Discord](https://discord.com/channels/547366894995243029/1210923924439699516/1399685604932849726) and [here](https://github.com/ChimeraOS/chimeraos/issues/742#issuecomment-2250951477)
 
 ---
@@ -35,18 +38,28 @@ A reboot will be recommended after the install is complete.
 ### 3. **Make script executable**
 
 ```bash
-sudo chmod +x /home/bazzite/oxp2p-audio-fix/oxp2p-audio-fix.sh
+chmod +x "$HOME/oxp2p-audio-fix/oxp2p-audio-fix.sh"
 ```
 
 ---
 
 ### 4. **Create a systemd Service**
 
+First, display the full path to your downloaded script:
+
+```bash
+printf '%s\n' "$HOME/oxp2p-audio-fix/oxp2p-audio-fix.sh"
+```
+
+Copy the printed path, then open the service file:
+
 ```bash
 sudo nano /etc/systemd/system/fix_audio.service
 ```
 
-Paste the following contents:
+Paste the following contents, replacing `/home/YOUR_USERNAME/oxp2p-audio-fix/oxp2p-audio-fix.sh` with the full path printed above. Keep the surrounding quotes and the `-y` option. Use the printed path exactly, even if it starts with `/var/home/`.
+
+The service runs as root, so do not use `$HOME`, `~`, or `%h` here to refer to your regular user's home folder.
 
 ```ini
 [Unit]
@@ -56,12 +69,14 @@ Requires=sound.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/bash -c '/home/bazzite/oxp2p-audio-fix/oxp2p-audio-fix.sh -y'
+ExecStart=/bin/bash -c '/home/YOUR_USERNAME/oxp2p-audio-fix/oxp2p-audio-fix.sh -y'
 RemainAfterExit=true
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+Save the file with **Ctrl+O**, press **Enter**, then exit with **Ctrl+X**. Keep the script at the path used in `ExecStart` so the service can find it after a reboot.
 
 --- 
 
