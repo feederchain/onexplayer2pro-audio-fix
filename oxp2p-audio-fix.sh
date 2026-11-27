@@ -1192,6 +1192,11 @@ run_verbs() {
     hda-verb "$device" 0x20 0x400 0x5c >/dev/null 2>&1
     # echo "00280800: hda-verb "$device" 0x20 0x4b0 0x23"
     hda-verb "$device" 0x20 0x4b0 0x23 >/dev/null 2>&1
+
+    # Restore the final write to coefficient 0x4a from the full capture.
+    # This clears bit 15, which is used for jack detection reset on related codecs.
+    hda-verb "$device" 0x20 0x500 0x4a >/dev/null 2>&1
+    hda-verb "$device" 0x20 0x420 0xa0 >/dev/null 2>&1
 }
 
 
