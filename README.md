@@ -1,6 +1,6 @@
-# ✅ Fix Internal Speakers on the OneXPlayer 2 Pro (7840U/8840U) with Bazzite
+# ✅ Fix Internal Speakers on the OneXPlayer 2 Pro (7840U/8840U) on Bazzite and SteamOS
 
-This guide shows how to enable the **OneXPlayer 2 Pro**’s internal speakers on **Bazzite**. If the speakers don’t work out of the box, follow the steps below to install and run the fix.
+This guide shows how to enable the **OneXPlayer 2 Pro**’s internal speakers on **Bazzite** or **SteamOS**. If the speakers don’t work out of the box, follow the steps below to install and run the fix.
 
 >⚠️  Note on `hda-verb` Use
 >
@@ -14,7 +14,7 @@ This guide shows how to enable the **OneXPlayer 2 Pro**’s internal speakers on
 
 ### 1. **Download the Script**
 
-Open a terminal on your OneXPlayer and run these commands as your regular user, using `sudo` only where shown. This guide works with the username you chose during installation.
+Switch to Desktop Mode on your OneXPlayer and open a terminal. Run these commands as your regular user, using `sudo` only where shown.
 
 Run these commands to create a folder in your home directory (`$HOME`) and download the script:
 
@@ -33,10 +33,44 @@ This downloads the script without running it. If the download reports an error, 
 
 ### 2. **Install ALSA Tools**
 
+Follow the instructions for your operating system, then continue to Step 3.
+
+#### Bazzite
+
 ```bash
 sudo rpm-ostree install alsa-tools
 ```
-A reboot will be recommended after the install is complete.
+
+Reboot after installation to make `hda-verb` available.
+
+#### SteamOS
+
+If you haven't set a local password for `sudo`, run `passwd` and enter a new password twice. If `sudo` already works, skip this.
+
+Temporarily disable read-only mode and install `alsa-tools`:
+
+```bash
+sudo steamos-readonly disable
+sudo pacman -S alsa-tools
+```
+
+If `pacman` reports a missing or uninitialized keyring, run these commands while read-only mode is still disabled:
+
+```bash
+sudo pacman-key --init
+sudo pacman-key --populate
+sudo pacman -S alsa-tools
+```
+
+Restore read-only mode when you're done, even if the install fails:
+
+```bash
+sudo steamos-readonly enable
+```
+
+Continue to Step 3 once the package is installed.
+
+> **After a SteamOS update:** The update may remove `alsa-tools`. If the speaker fix stops working, run `command -v hda-verb`. If it prints nothing, repeat the SteamOS install step and reboot. [Valve's SteamOS desktop FAQ](https://help.steampowered.com/en/faqs/view/671A-4453-E8D2-323C)
 
 ---
 
