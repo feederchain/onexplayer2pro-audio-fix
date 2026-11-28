@@ -1,6 +1,6 @@
-# ✅ How to Fix Internal Speakers on the OneXPlayer 2 Pro (7840U/8840U)
+# ✅ Fix Internal Speakers on the OneXPlayer 2 Pro (7840U/8840U) with Bazzite
 
-This guide walks you through enabling internal speaker audio on the **OneXPlayer 2 Pro**. By default, internal speakers may not work out of the box, but a script resolves the issue with a little setup.
+This guide shows how to enable the **OneXPlayer 2 Pro**’s internal speakers on **Bazzite**. If the speakers don’t work out of the box, follow the steps below to install and run the fix.
 
 >⚠️  Note on `hda-verb` Use
 >
