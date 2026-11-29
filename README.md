@@ -33,43 +33,45 @@ This downloads the script without running it. If the download reports an error, 
 
 ### 2. **Install ALSA Tools**
 
-Follow the instructions for your operating system, then continue to Step 3.
+Choose **one** of the boxes below for your operating system, then continue to Step 3.
 
-#### Bazzite
+> [!NOTE]
+> **Bazzite**
+>
+> ```bash
+> sudo rpm-ostree install alsa-tools
+> ```
+>
+> Reboot after installation to make `hda-verb` available.
 
-```bash
-sudo rpm-ostree install alsa-tools
-```
-
-Reboot after installation to make `hda-verb` available.
-
-#### SteamOS
-
-If you haven't set a local password for `sudo`, run `passwd` and enter a new password twice. If `sudo` already works, skip this.
-
-Temporarily disable read-only mode and install `alsa-tools`:
-
-```bash
-sudo steamos-readonly disable
-sudo pacman -S alsa-tools
-```
-
-If `pacman` reports a missing or uninitialized keyring, run these commands while read-only mode is still disabled:
-
-```bash
-sudo pacman-key --init
-sudo pacman-key --populate
-sudo pacman -S alsa-tools
-```
-
-Restore read-only mode when you're done, even if the install fails:
-
-```bash
-sudo steamos-readonly enable
-```
-
-Continue to Step 3 once the package is installed.
-
+> [!NOTE]
+> **SteamOS**
+>
+> If you haven't set a local password for `sudo`, run `passwd` and enter a new password twice. If `sudo` already works, skip this.
+>
+> Temporarily disable read-only mode and install `alsa-tools`:
+>
+> ```bash
+> sudo steamos-readonly disable
+> sudo pacman -S alsa-tools
+> ```
+>
+> If `pacman` reports a missing or uninitialized keyring, run these commands while read-only mode is still disabled:
+>
+> ```bash
+> sudo pacman-key --init
+> sudo pacman-key --populate
+> sudo pacman -S alsa-tools
+> ```
+>
+> Restore read-only mode when you're done, even if the install fails:
+>
+> ```bash
+> sudo steamos-readonly enable
+> ```
+>
+> Continue to Step 3 once the package is installed.
+>
 > **After a SteamOS update:** The update may remove `alsa-tools`. If the speaker fix stops working, run `command -v hda-verb`. If it prints nothing, repeat the SteamOS install step and reboot. [Valve's SteamOS desktop FAQ](https://help.steampowered.com/en/faqs/view/671A-4453-E8D2-323C)
 
 ---
